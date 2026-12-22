@@ -1,0 +1,84 @@
+{
+  "schema_version": "1.0",
+  "upstream_repo": "https://github.com/openssl/openssl",
+  "tag": "openssl-4.1.1",
+  "annotated_tag_sha": "084cfcafe95b030d95397788996ddcd5a2130e80",
+  "commit": "e6d19b7ea82019f3b12f1dc6c291e4d7bda36e39",
+  "license": "Apache-2.0",
+  "released": "2026-12-01",
+  "file_count": 18,
+  "files": {
+    "crypto/asn1/tasn_utl.c": {
+      "sha256_lf": "b0efc74847d2fae555fce4bb3c9cf2972e54df9fb9c3857b4ca2a8df5bb787b4",
+      "bytes_lf": 8471
+    },
+    "crypto/bio/bss_dgram.c": {
+      "sha256_lf": "6d0c22c81decc95d73f88cb041a1c1a214bba40ce7d447d8717532a88095e454",
+      "bytes_lf": 86846
+    },
+    "crypto/ec/ec_key.c": {
+      "sha256_lf": "248a2f638fa773e6312afcd984e356dd3841ea4c9148b54005b7337000f678e5",
+      "bytes_lf": 28842
+    },
+    "crypto/pem/pem_info.c": {
+      "sha256_lf": "6a1786d07caa48dee8a59fb30c6bd4a79bcc562ce4c89c6fb5ed8e36915ec1db",
+      "bytes_lf": 10835
+    },
+    "crypto/x509/x509_vfy.c": {
+      "sha256_lf": "6f35b75bcf09a76d9de2a85b9c6d43d2026563b1a1e96e1799c9c14ae893d77c",
+      "bytes_lf": 147920
+    },
+    "include/internal/quic_channel.h": {
+      "sha256_lf": "c9a3d2eb102450f0fb0c28fde559df18692cf63b704ec328a8c83c9a841db5f6",
+      "bytes_lf": 23771
+    },
+    "include/internal/quic_strm_reas.h": {
+      "sha256_lf": "418db989ae8e72d7d6a83c41c0844704d3e923fa003374bd0e0289ad7f0d87da",
+      "bytes_lf": 4246
+    },
+    "providers/implementations/ciphers/cipher_aes_gcm_siv.c": {
+      "sha256_lf": "1fdfc74b3fc7fc41952eeb0e05289f6e62b9e86aae44ee7b34556237e727fefd",
+      "bytes_lf": 12741
+    },
+    "providers/implementations/ciphers/cipher_aes_gcm_siv.inc.in": {
+      "sha256_lf": "432d50a81149c508be13088d7bcbf3355feb027cd4463e3c6b9b824f24fb9e72",
+      "bytes_lf": 1154
+    },
+    "providers/implementations/ciphers/cipher_aes_siv_hw.c": {
+      "sha256_lf": "cb6325b365c309609b4e048067c87892678a0232abad29b38ba5acb3b61ddd03",
+      "bytes_lf": 3964
+    },
+    "ssl/quic/quic_channel.c": {
+      "sha256_lf": "c3576f25a28144958ee9d34a1fd927a8e2a1e3b2793e38a543062ad3bcd9eb17",
+      "bytes_lf": 143825
+    },
+    "ssl/quic/quic_channel_local.h": {
+      "sha256_lf": "3e4d3b5c5c0e299713d66eec101284775d826b9f146c42ec31892360ca963eab",
+      "bytes_lf": 19287
+    },
+    "ssl/quic/quic_rstream.c": {
+      "sha256_lf": "1362cb94762ddad2e1886af3e5e678de2086b67042ea2341ec64bed652810cc4",
+      "bytes_lf": 6185
+    },
+    "ssl/quic/quic_stream_map.c": {
+      "sha256_lf": "1b98ed7b7ed41ef81b3555aad5c0ab16dd9d209efe0db8cef87326625eb9abd6",
+      "bytes_lf": 26699
+    },
+    "ssl/quic/quic_strm_reas.c": {
+      "sha256_lf": "aaa3c15faa7cd0cd4d78f259b47e518a78011f85408e18d3dba54f66739d0aac",
+      "bytes_lf": 46040
+    },
+    "ssl/statem/extensions_srvr.c": {
+      "sha256_lf": "4bfdd9fc0b3fec3e31d5a17c5c38f38565e963e62b151630d0135384e632c1a7",
+      "bytes_lf": 97193
+    },
+    "ssl/statem/statem_clnt.c": {
+      "sha256_lf": "bb5cc7466a6d721404aec3dd7b29a860f02e1753e7428d67ceecdf9f94726a8e",
+      "bytes_lf": 159190
+    },
+    "ssl/t1_lib.c": {
+      "sha256_lf": "1541458ad2a2a36af9269f97b3f9746c5858523461131b995ce79f6288f2c922",
+      "bytes_lf": 173849
+    }
+  }
+}
