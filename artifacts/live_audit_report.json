@@ -1,0 +1,117 @@
+{
+  "schema_version": "openssl-live-audit-v1",
+  "project": "OpenSSLCodeCert",
+  "upstream_repo": "https://github.com/openssl/openssl",
+  "upstream_tag": "openssl-4.1.1",
+  "upstream_commit": "e6d19b7ea82019f3b12f1dc6c291e4d7bda36e39",
+  "head_verified": true,
+  "pinned_files_verified": 18,
+  "pinned_files_total": 18,
+  "fixes_verified_present": 12,
+  "fixes_total": 12,
+  "parity_receipt_clean": true,
+  "unpatched_defects_found": 0,
+  "auto_embargo_latched": false,
+  "status": "CLEAR_PUBLIC_PATCHED_UPSTREAM",
+  "disclosure_policy": "https://openssl-library.org/policies/secpolicy.html",
+  "disclosure_contact": "openssl-security@openssl.org",
+  "defects": [],
+  "cases": [
+    {
+      "case_id": "H01",
+      "advisory_id": "CVE-2026-120667",
+      "target_file": "crypto/asn1/tasn_utl.c",
+      "guard_anchor_present": true,
+      "revert_diff_applies_cleanly": true,
+      "status": "PATCHED_UPSTREAM"
+    },
+    {
+      "case_id": "H02",
+      "advisory_id": "CVE-2026-120666",
+      "target_file": "providers/implementations/ciphers/cipher_aes_siv_hw.c",
+      "guard_anchor_present": true,
+      "revert_diff_applies_cleanly": true,
+      "status": "PATCHED_UPSTREAM"
+    },
+    {
+      "case_id": "H03",
+      "advisory_id": "CVE-2026-95692",
+      "target_file": "providers/implementations/ciphers/cipher_aes_gcm_siv.c",
+      "guard_anchor_present": true,
+      "revert_diff_applies_cleanly": true,
+      "status": "PATCHED_UPSTREAM"
+    },
+    {
+      "case_id": "H04",
+      "advisory_id": "CVE-2026-107496",
+      "target_file": "crypto/ec/ec_key.c",
+      "guard_anchor_present": true,
+      "revert_diff_applies_cleanly": true,
+      "status": "PATCHED_UPSTREAM"
+    },
+    {
+      "case_id": "H05",
+      "advisory_id": "CVE-2026-107493",
+      "target_file": "crypto/pem/pem_info.c",
+      "guard_anchor_present": true,
+      "revert_diff_applies_cleanly": true,
+      "status": "PATCHED_UPSTREAM"
+    },
+    {
+      "case_id": "H06",
+      "advisory_id": "CVE-2026-84786",
+      "target_file": "crypto/x509/x509_vfy.c",
+      "guard_anchor_present": true,
+      "revert_diff_applies_cleanly": true,
+      "status": "PATCHED_UPSTREAM"
+    },
+    {
+      "case_id": "H07",
+      "advisory_id": "CVE-2026-35190",
+      "target_file": "ssl/statem/extensions_srvr.c",
+      "guard_anchor_present": true,
+      "revert_diff_applies_cleanly": true,
+      "status": "PATCHED_UPSTREAM"
+    },
+    {
+      "case_id": "H08",
+      "advisory_id": "CVE-2026-120665",
+      "target_file": "ssl/statem/statem_clnt.c",
+      "guard_anchor_present": true,
+      "revert_diff_applies_cleanly": true,
+      "status": "PATCHED_UPSTREAM"
+    },
+    {
+      "case_id": "H09",
+      "advisory_id": "CVE-2026-95691",
+      "target_file": "ssl/quic/quic_rstream.c",
+      "guard_anchor_present": true,
+      "revert_diff_applies_cleanly": true,
+      "status": "PATCHED_UPSTREAM"
+    },
+    {
+      "case_id": "H10",
+      "advisory_id": "CVE-2026-88822",
+      "target_file": "crypto/bio/bss_dgram.c",
+      "guard_anchor_present": true,
+      "revert_diff_applies_cleanly": true,
+      "status": "PATCHED_UPSTREAM"
+    },
+    {
+      "case_id": "H11",
+      "advisory_id": "CVE-2026-107494",
+      "target_file": "ssl/quic/quic_channel.c",
+      "guard_anchor_present": true,
+      "revert_diff_applies_cleanly": true,
+      "status": "PATCHED_UPSTREAM"
+    },
+    {
+      "case_id": "H12",
+      "advisory_id": "CVE-2026-124709",
+      "target_file": "ssl/quic/quic_stream_map.c",
+      "guard_anchor_present": true,
+      "revert_diff_applies_cleanly": true,
+      "status": "PATCHED_UPSTREAM"
+    }
+  ]
+}

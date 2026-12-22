@@ -1,0 +1,29 @@
+diff --git a/providers/implementations/ciphers/cipher_aes_siv_hw.c b/providers/implementations/ciphers/cipher_aes_siv_hw.c
+index 8ef4881..a1db52a 100644
+--- a/providers/implementations/ciphers/cipher_aes_siv_hw.c
++++ b/providers/implementations/ciphers/cipher_aes_siv_hw.c
+@@ -13,7 +13,6 @@
+  */
+ #include "internal/deprecated.h"
+ 
+-#include <openssl/proverr.h>
+ #include "cipher_aes_siv.h"
+ 
+ static void aes_siv_cleanup(void *vctx);
+@@ -115,13 +114,9 @@ static int aes_siv_cipher(void *vctx, unsigned char *out,
+     if (in == NULL)
+         return ossl_siv128_finish(sctx) == 0;
+ 
+-    if (out == NULL) {
+-        if (sctx->final_ret == 0) {
+-            ERR_raise(ERR_LIB_PROV, PROV_R_UPDATE_CALL_OUT_OF_ORDER);
+-            return 0;
+-        }
+-        return ossl_siv128_aad(sctx, in, len) == 1;
+-    }
++    /* Deal with associated data */
++    if (out == NULL)
++        return (ossl_siv128_aad(sctx, in, len) == 1);
+ 
+     if (ctx->enc)
+         return ossl_siv128_encrypt(sctx, in, out, len) > 0;

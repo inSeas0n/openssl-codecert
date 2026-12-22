@@ -1,0 +1,134 @@
+{
+  "schema_version": "openssl-c11-parity-receipt-v1",
+  "target": "openssl/openssl openssl-4.1.1",
+  "upstream_commit": "e6d19b7ea82019f3b12f1dc6c291e4d7bda36e39",
+  "golden_vectors_sha256": "3b25e6e34b69f4ec7b0f64041294aa5215d930377003bad0abb5ab6aa19b758b",
+  "compiler": "clang 18.1.3 -std=c11 -O1 -g -fsanitize=address,undefined -fno-sanitize=function -fno-omit-frame-pointer -Werror=implicit-function-declaration",
+  "sanitizers": [
+    "address",
+    "undefined"
+  ],
+  "harness_binaries": {
+    "c11_slot1_crypto": [
+      "H01",
+      "H02",
+      "H03",
+      "H04"
+    ],
+    "c11_slot2_tls_x509": [
+      "H05",
+      "H06",
+      "H07",
+      "H08"
+    ],
+    "c11_slot3_quic_bio": [
+      "H09",
+      "H10",
+      "H11",
+      "H12"
+    ]
+  },
+  "boundary_tiers": {
+    "pure_public_api": [
+      "H02",
+      "H03",
+      "H04",
+      "H05",
+      "H10"
+    ],
+    "linked_openssl_internal": [
+      "H01",
+      "H07",
+      "H08",
+      "H09",
+      "H11",
+      "H12"
+    ],
+    "sole_tu_include": [
+      "H06"
+    ]
+  },
+  "total_vectors": 166,
+  "matched_vectors": 166,
+  "agreement_rate": 1.0,
+  "pearson_r": 1.0,
+  "asan_ubsan_errors": 0,
+  "zero_day_embargo_triggered": false,
+  "verdict": "PASS_EXACT_PARITY",
+  "per_case": {
+    "H01": {
+      "total": 16,
+      "matched": 16,
+      "accept": 8,
+      "reject": 8
+    },
+    "H02": {
+      "total": 14,
+      "matched": 14,
+      "accept": 8,
+      "reject": 6
+    },
+    "H03": {
+      "total": 14,
+      "matched": 14,
+      "accept": 7,
+      "reject": 7
+    },
+    "H04": {
+      "total": 14,
+      "matched": 14,
+      "accept": 7,
+      "reject": 7
+    },
+    "H05": {
+      "total": 14,
+      "matched": 14,
+      "accept": 7,
+      "reject": 7
+    },
+    "H06": {
+      "total": 14,
+      "matched": 14,
+      "accept": 7,
+      "reject": 7
+    },
+    "H07": {
+      "total": 14,
+      "matched": 14,
+      "accept": 7,
+      "reject": 7
+    },
+    "H08": {
+      "total": 16,
+      "matched": 16,
+      "accept": 8,
+      "reject": 8
+    },
+    "H09": {
+      "total": 12,
+      "matched": 12,
+      "accept": 6,
+      "reject": 6
+    },
+    "H10": {
+      "total": 12,
+      "matched": 12,
+      "accept": 6,
+      "reject": 6
+    },
+    "H11": {
+      "total": 12,
+      "matched": 12,
+      "accept": 6,
+      "reject": 6
+    },
+    "H12": {
+      "total": 14,
+      "matched": 14,
+      "accept": 8,
+      "reject": 6
+    }
+  },
+  "mismatches": [],
+  "sanitizer_error_details": []
+}

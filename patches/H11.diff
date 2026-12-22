@@ -1,0 +1,65 @@
+diff --git a/include/internal/quic_channel.h b/include/internal/quic_channel.h
+index aa3b335..47a6202 100644
+--- a/include/internal/quic_channel.h
++++ b/include/internal/quic_channel.h
+@@ -548,17 +548,9 @@ void ossl_quic_channel_set_tcause(QUIC_CHANNEL *ch, uint64_t app_error_code,
+ void ossl_ch_reset_rx_state(QUIC_CHANNEL *ch);
+ uint64_t ossl_quic_channel_get_path_challenge_count(const QUIC_CHANNEL *ch);
+ uint64_t ossl_quic_channel_get_path_response_count(const QUIC_CHANNEL *ch);
+-/**
+- * ossl_quic_channel_get_on_new_conn_id_handled() is just for testing purposes
+- * @param ch pointer to channel
+- * @returns number of NEW_CONNECTION_ID frames handled. Handling means
+- * how many RETIRE_CONN_ID frames we dispatched on behalf of reception
+- * of NEW_CONNECTION_ID.
+- */
+-uint64_t ossl_quic_channel_get_on_new_conn_id_handled(const QUIC_CHANNEL *ch);
+ /**
+  * ossl_quic_channel_get_init_dcid() is just for testing purposes
+  * @param ch pointer to channel which initial connection id is to be retrieved
+  * @returns pointer to initial destination connection id used by connect()
+  */
+ const QUIC_CONN_ID *ossl_quic_channel_get_init_dcid(const QUIC_CHANNEL *ch);
+diff --git a/ssl/quic/quic_channel.c b/ssl/quic/quic_channel.c
+index e72ac93..84a6dfc 100644
+--- a/ssl/quic/quic_channel.c
++++ b/ssl/quic/quic_channel.c
+@@ -3464,13 +3464,6 @@ void ossl_quic_channel_on_new_conn_id(QUIC_CHANNEL *ch,
+         return;
+     }
+ 
+-    /*
+-     * do nothing if dealing with older NEW_CONN_ID frame or retransmission.
+-     */
+-    if (new_remote_seq_num == ch->cur_remote_seq_num)
+-        return;
+-    ch->on_new_conn_id_handled++;
+-
+     if (new_remote_seq_num > ch->cur_remote_seq_num) {
+         /* Add new stateless reset token */
+         if (!ossl_quic_srtm_add(ch->srtm, ch, new_remote_seq_num,
+@@ -4428,12 +4421,7 @@ uint64_t ossl_quic_channel_get_path_response_count(const QUIC_CHANNEL *ch)
+ {
+     return ch->path_response_tx;
+ }
+ 
+-uint64_t ossl_quic_channel_get_on_new_conn_id_handled(const QUIC_CHANNEL *ch)
+-{
+-    return ch->on_new_conn_id_handled;
+-}
+-
+ const QUIC_CONN_ID *ossl_quic_channel_get_init_dcid(const QUIC_CHANNEL *ch)
+ {
+     return &ch->init_dcid;
+diff --git a/ssl/quic/quic_channel_local.h b/ssl/quic/quic_channel_local.h
+index 487159c..2d55f95 100644
+--- a/ssl/quic/quic_channel_local.h
++++ b/ssl/quic/quic_channel_local.h
+@@ -540,7 +540,6 @@ struct quic_channel_st {
+     unsigned int path_challenge_rx;
+     /* number of path response frames sent */
+     unsigned int path_response_tx;
+-    uint64_t on_new_conn_id_handled;
+ };
+ 
+ #endif

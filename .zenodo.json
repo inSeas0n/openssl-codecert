@@ -1,0 +1,50 @@
+{
+  "title": "OpenSSLCodeCert: Pure-Init Lean 4.37.0 & C11 ASan/UBSan Real-Code Formal Verification Suite for openssl/openssl (openssl-4.1.1)",
+  "upload_type": "software",
+  "version": "1.0.0",
+  "publication_date": "2026-12-22",
+  "creators": [
+    {
+      "name": "Endres, Jordan D.",
+      "orcid": "0009-0007-1081-324X"
+    }
+  ],
+  "license": "MIT",
+  "access_right": "open",
+  "description": "<p>Pure-<code>Init</code> Lean 4 (v4.37.0, 0 Mathlib, 0 <code>sorry</code>, 0 <code>native_decide</code>) real-code formal verification and non-vacuity <code>BugInjection/</code> disproof suite targeting <code>openssl/openssl</code> pinned read-only at release tag <code>openssl-4.1.1</code> (commit <code>e6d19b7ea82019f3b12f1dc6c291e4d7bda36e39</code>, released 2026-12-01, <code>Apache-2.0</code>). Consuming verbatim vendored <code>ConstellationCore v1.2.0</code> (<code>ByteSec</code>, <code>Protocol</code>, <code>CertComb</code>), <code>OpenSSLCodeCert</code> formalizes twelve already-patched 2026 core C11 advisories (<code>H01</code>–<code>H12</code>) across Core Cryptography &amp; ASN.1, TLS 1.3 &amp; X.509/PEM/DANE, and QUIC Transport &amp; Datagram BIO.</p><p>Across 51 positive Pure-<code>Init</code> Lean modules under <code>lean/</code> (50 project-owned + 1 verbatim vendored <code>ConstellationCoreSingle.lean</code>, 161/161 Lake jobs), the campaign establishes <strong>103</strong> audited project-owned public theorems (<strong>82</strong> zero-axiom <code>[]</code>, <strong>21</strong> <code>[propext]</code>, 0 <code>Classical.choice</code>, 0 <code>Quot.sound</code>) plus <strong>130</strong> vendored canon theorems (<strong>233</strong> public theorems total), <strong>28</strong> anonymous headline restatements with <strong>34</strong> <code>#guard_msgs</code> axiom pins in <code>lean/Challenge.lean</code> replayed across <strong>5/5</strong> independent Lean 4 kernels (<code>con-leche</code>, <code>con-ron</code>, <code>lean-kernel-challenge</code>, <code>leanchecker-paranoid</code>, <code>nanoda_bin</code>), <strong>12/12</strong> lowercase failing negative controls under <code>lean/neg/</code>, <strong>166/166</strong> live WSL2 <code>clang 18.1.3</code> zero-asm C11 ASan+UBSan differential parity vectors (<code>agreement_rate = 1.0</code>, <code>pearson_r = 1.0</code>, 0 sanitizer errors, <code>CLEAR_PUBLIC_PATCHED_UPSTREAM</code>, <code>auto_embargo_latched = false</code>), and <strong>12/12</strong> isolated <code>TemporaryDirectory()</code> CVE-reintroduction kills (<code>live_repo_unchanged = true</code>). Anti-Goodhart Dual-TCB accounting places Tier-1 security specifications at <strong>1.2202%</strong> (82 / 6,720 project-owned code LOC; 4-strata disjoint sum 82 + 512 + 1,240 + 4,886 = 6,720 LOC, excluding 2,625 LOC vendored canon; 5-strata repo total 9,345 LOC, full-repo ratio 0.8775%).</p><p><strong>Attribution &amp; Non-Affiliation:</strong> Independent personal research by Jordan D. Endres (ORCID 0009-0007-1081-324X) with AI assistance from Gemini Helium (XHigh) (Stage 1–2 seam/peer implementation) and Gemini 4 Neon (XHigh) (Stage 3 centralized verification); all Lean proofs, disproofs, negative controls, C11 ASan+UBSan differential parity checks, isolated CVE-reintroduction runs, and 5-kernel replays were independently machine-verified. Not affiliated with, endorsed by, or sponsored by the OpenSSL Software Foundation, Google LLC, Google DeepMind, Alphabet Inc., or Springer Nature / Nature Portfolio. Code is licensed MIT, data/receipts CC0-1.0, and documentation CC-BY-4.0.</p>",
+  "keywords": [
+    "OpenSSL",
+    "TLS 1.3",
+    "QUIC",
+    "C11",
+    "Lean 4",
+    "formal verification",
+    "bug injection",
+    "AddressSanitizer",
+    "UndefinedBehaviorSanitizer",
+    "ConstellationCore",
+    "Palomar"
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "https://jordanendres.com",
+      "relation": "isDocumentedBy",
+      "scheme": "url"
+    },
+    {
+      "identifier": "10.5281/zenodo.25484247",
+      "relation": "references",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.5281/zenodo.25482274",
+      "relation": "references",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "https://github.com/openssl/openssl",
+      "relation": "references",
+      "scheme": "url"
+    }
+  ]
+}

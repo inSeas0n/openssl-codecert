@@ -1,0 +1,263 @@
+{
+  "schema": "connectome.trust_audit.cve_reintro.v1",
+  "ok": true,
+  "passed": true,
+  "verdict": "PASS_ALL_BUGS_CAUGHT",
+  "repo_root": ".",
+  "target": "openssl/openssl openssl-4.1.1",
+  "upstream_commit": "e6d19b7ea82019f3b12f1dc6c291e4d7bda36e39",
+  "total_cases": 12,
+  "passed_cases": 12,
+  "failed_cases": 0,
+  "silent_pass_mirages": 0,
+  "compile_errors": 0,
+  "live_repo_unchanged": true,
+  "cases": [
+    {
+      "case_id": "H01",
+      "advisory_id": "CVE-2026-120667",
+      "category": "Historical",
+      "mode": "fail_detect",
+      "target_file": "crypto/asn1/tasn_utl.c",
+      "target_files": [
+        "crypto/asn1/tasn_utl.c"
+      ],
+      "patch": "patches/H01.diff",
+      "patch_sha256": "d11dc81c01db810777aa8a5905a3d10f6fb49ee4dd9171b62a0cd8986e7dbdda",
+      "passed": true,
+      "verdict": "PASS_BUG_CAUGHT",
+      "exit_code": 1,
+      "matched_tokens": [
+        "WITNESS_H01_ASN1_ENC_LEN_INT_MAX"
+      ],
+      "missing_tokens": [],
+      "stderr_tail": "WITNESS_H01_ASN1_ENC_LEN_INT_MAX rc=1 truncated_len=65"
+    },
+    {
+      "case_id": "H02",
+      "advisory_id": "CVE-2026-120666",
+      "category": "Historical",
+      "mode": "fail_detect",
+      "target_file": "providers/implementations/ciphers/cipher_aes_siv_hw.c",
+      "target_files": [
+        "providers/implementations/ciphers/cipher_aes_siv_hw.c"
+      ],
+      "patch": "patches/H02.diff",
+      "patch_sha256": "d00bb683ad3dbed1b8d0365ff1d2578161e2eb3105b451422cebed382d1f646a",
+      "passed": true,
+      "verdict": "PASS_BUG_CAUGHT",
+      "exit_code": 1,
+      "matched_tokens": [
+        "WITNESS_H02_AES_SIV_AAD_AFTER_PAYLOAD"
+      ],
+      "missing_tokens": [],
+      "stderr_tail": "WITNESS_H02_AES_SIV_AAD_AFTER_PAYLOAD rc=1"
+    },
+    {
+      "case_id": "H03",
+      "advisory_id": "CVE-2026-95692",
+      "category": "Historical",
+      "mode": "fail_detect",
+      "target_file": "providers/implementations/ciphers/cipher_aes_gcm_siv.c",
+      "target_files": [
+        "providers/implementations/ciphers/cipher_aes_gcm_siv.c",
+        "providers/implementations/ciphers/cipher_aes_gcm_siv.inc.in"
+      ],
+      "patch": "patches/H03.diff",
+      "patch_sha256": "117dc4f1677b35b9b5e073479d611de41d78e238ed7ee8062a70a5fa17203e85",
+      "passed": true,
+      "verdict": "PASS_BUG_CAUGHT",
+      "exit_code": 1,
+      "matched_tokens": [
+        "WITNESS_H03_AES_GCM_SIV_INVALID_IVLEN"
+      ],
+      "missing_tokens": [],
+      "stderr_tail": "WITNESS_H03_AES_GCM_SIV_INVALID_IVLEN rc=1"
+    },
+    {
+      "case_id": "H04",
+      "advisory_id": "CVE-2026-107496",
+      "category": "Historical",
+      "mode": "fail_detect",
+      "target_file": "crypto/ec/ec_key.c",
+      "target_files": [
+        "crypto/ec/ec_key.c"
+      ],
+      "patch": "patches/H04.diff",
+      "patch_sha256": "c02c9bac3268e2dd84899fa8ed308867eed34e1fa95072394e64e64c332f718b",
+      "passed": true,
+      "verdict": "PASS_BUG_CAUGHT",
+      "exit_code": 4,
+      "matched_tokens": [
+        "WITNESS_H04_EC_KEY_INVALID_GROUP_ORDER"
+      ],
+      "missing_tokens": [],
+      "stderr_tail": "WITNESS_H04_EC_KEY_INVALID_GROUP_ORDER"
+    },
+    {
+      "case_id": "H05",
+      "advisory_id": "CVE-2026-107493",
+      "category": "Historical",
+      "mode": "fail_detect",
+      "target_file": "crypto/pem/pem_info.c",
+      "target_files": [
+        "crypto/pem/pem_info.c"
+      ],
+      "patch": "patches/H05.diff",
+      "patch_sha256": "c47a7af5f7e18b7035f222f818cb4e7c89cfb2c76da6f7c04d4727834733e4d9",
+      "passed": true,
+      "verdict": "PASS_BUG_CAUGHT",
+      "exit_code": 1,
+      "matched_tokens": [
+        "WITNESS_H05_PEM_CALLER_STACK_CORRUPT"
+      ],
+      "missing_tokens": [],
+      "stderr_tail": "WITNESS_H05_PEM_CALLER_STACK_CORRUPT corrupt=1 r=-1"
+    },
+    {
+      "case_id": "H06",
+      "advisory_id": "CVE-2026-84786",
+      "category": "Historical",
+      "mode": "fail_detect",
+      "target_file": "crypto/x509/x509_vfy.c",
+      "target_files": [
+        "crypto/x509/x509_vfy.c"
+      ],
+      "patch": "patches/H06.diff",
+      "patch_sha256": "8b541fce525d24fa1310b2fad7ae1b42dee5ffb39239e2d21d851c0e2ebab634",
+      "passed": true,
+      "verdict": "PASS_BUG_CAUGHT",
+      "exit_code": 139,
+      "matched_tokens": [
+        "WITNESS_H06_DANE_PKEYS_NEG_INDEX_NPE"
+      ],
+      "missing_tokens": [],
+      "stderr_tail": "618242a28a in __libc_start_main (/lib/x86_64-linux-gnu/libc.so.6+0x2a28a) (BuildId: 8cebda42d140fc2b09639f8b13a5d5f2e617ef09)\n    #7 0x5d20d71c16e4 in _start (<TempDir>/c11_slot2_tls_x509+0x8ce6e4) (BuildId: d239d7ab7c02a2edd6c20b10882280a17d67ff40)\n\nSUMMARY: UndefinedBehaviorSanitizer: undefined-behavior crypto/x509/x_all.c:134:28 \nWITNESS_H06_DANE_PKEYS_NEG_INDEX_NPE"
+    },
+    {
+      "case_id": "H07",
+      "advisory_id": "CVE-2026-35190",
+      "category": "Historical",
+      "mode": "fail_detect",
+      "target_file": "ssl/statem/extensions_srvr.c",
+      "target_files": [
+        "ssl/statem/extensions_srvr.c",
+        "ssl/t1_lib.c"
+      ],
+      "patch": "patches/H07.diff",
+      "patch_sha256": "1bbdceec1730de075ef8063583c1d52f4a9910c46432f8b37cee5c8cded4263b",
+      "passed": true,
+      "verdict": "PASS_BUG_CAUGHT",
+      "exit_code": 139,
+      "matched_tokens": [
+        "WITNESS_H07_SUITEB_KEYSHARE_OOB_READ"
+      ],
+      "missing_tokens": [],
+      "stderr_tail": "t redzone:     f3\n  Stack after return:      f5\n  Stack use after scope:   f8\n  Global redzone:          f9\n  Global init order:       f6\n  Poisoned by user:        f7\n  Container overflow:      fc\n  Array cookie:            ac\n  Intra object redzone:    bb\n  ASan internal:           fe\n  Left alloca redzone:     ca\n  Right alloca redzone:    cb\n==966==ABORTING\nWITNESS_H07_SUITEB_KEYSHARE_OOB_READ"
+    },
+    {
+      "case_id": "H08",
+      "advisory_id": "CVE-2026-120665",
+      "category": "Historical",
+      "mode": "fail_detect",
+      "target_file": "ssl/statem/statem_clnt.c",
+      "target_files": [
+        "ssl/statem/statem_clnt.c"
+      ],
+      "patch": "patches/H08.diff",
+      "patch_sha256": "8f5b7c056769616ed2716389a9f19e72f05043ea265cf169cd146d9295c23e13",
+      "passed": true,
+      "verdict": "PASS_BUG_CAUGHT",
+      "exit_code": 1,
+      "matched_tokens": [
+        "WITNESS_H08_ECH_HRR_FALLBACK_MISMATCH"
+      ],
+      "missing_tokens": [],
+      "stderr_tail": "WITNESS_H08_ECH_HRR_FALLBACK_MISMATCH ok0=0(r=2) ok1=0(r=2)"
+    },
+    {
+      "case_id": "H09",
+      "advisory_id": "CVE-2026-95691",
+      "category": "Historical",
+      "mode": "fail_detect",
+      "target_file": "include/internal/quic_strm_reas.h",
+      "target_files": [
+        "include/internal/quic_strm_reas.h",
+        "ssl/quic/quic_rstream.c",
+        "ssl/quic/quic_strm_reas.c"
+      ],
+      "patch": "patches/H09.diff",
+      "patch_sha256": "e7059769c5dda02aca276ead2d8b7d5a168caa1fa666b3d0391843375010b8ef",
+      "passed": true,
+      "verdict": "PASS_BUG_CAUGHT",
+      "exit_code": 1,
+      "matched_tokens": [
+        "WITNESS_H09_QUIC_RSTREAM_RELOC_UAF"
+      ],
+      "missing_tokens": [],
+      "stderr_tail": "WITNESS_H09_QUIC_RSTREAM_RELOC_UAF reason=read_bypassed_lock"
+    },
+    {
+      "case_id": "H10",
+      "advisory_id": "CVE-2026-88822",
+      "category": "Historical",
+      "mode": "fail_detect",
+      "target_file": "crypto/bio/bss_dgram.c",
+      "target_files": [
+        "crypto/bio/bss_dgram.c"
+      ],
+      "patch": "patches/H10.diff",
+      "patch_sha256": "b1aecb2e2383bba13d4616ad49e331a500cd3bcab1c798721efeb508d83c6ae6",
+      "passed": true,
+      "verdict": "PASS_BUG_CAUGHT",
+      "exit_code": 1,
+      "matched_tokens": [
+        "WITNESS_H10_BIO_DGRAM_UNINIT_PEER_ADDR"
+      ],
+      "missing_tokens": [],
+      "stderr_tail": "WITNESS_H10_BIO_DGRAM_UNINIT_PEER_ADDR ret=28 expected_len=28"
+    },
+    {
+      "case_id": "H11",
+      "advisory_id": "CVE-2026-107494",
+      "category": "Historical",
+      "mode": "fail_detect",
+      "target_file": "include/internal/quic_channel.h",
+      "target_files": [
+        "include/internal/quic_channel.h",
+        "ssl/quic/quic_channel.c",
+        "ssl/quic/quic_channel_local.h"
+      ],
+      "patch": "patches/H11.diff",
+      "patch_sha256": "546982a8b25a791784e779dd7978a9d359d73a9c804be235f3b8452398fc568f",
+      "passed": true,
+      "verdict": "PASS_BUG_CAUGHT",
+      "exit_code": 1,
+      "matched_tokens": [
+        "WITNESS_H11_QUIC_RETIRE_CONN_ID_BACKLOG"
+      ],
+      "missing_tokens": [],
+      "stderr_tail": "WITNESS_H11_QUIC_RETIRE_CONN_ID_BACKLOG queued_retire_delta=10"
+    },
+    {
+      "case_id": "H12",
+      "advisory_id": "CVE-2026-124709",
+      "category": "Historical",
+      "mode": "fail_detect",
+      "target_file": "ssl/quic/quic_stream_map.c",
+      "target_files": [
+        "ssl/quic/quic_stream_map.c"
+      ],
+      "patch": "patches/H12.diff",
+      "patch_sha256": "1449a1fc35c5516aaa2dca350b319911b7ebf4a7d21fff2be7f2a26f7b892cb5",
+      "passed": true,
+      "verdict": "PASS_BUG_CAUGHT",
+      "exit_code": 1,
+      "matched_tokens": [
+        "WITNESS_H12_QUIC_STREAM_MAP_TERMINAL_LEAK"
+      ],
+      "missing_tokens": [],
+      "stderr_tail": "WITNESS_H12_QUIC_STREAM_MAP_TERMINAL_LEAK leaked_streams=4"
+    }
+  ]
+}

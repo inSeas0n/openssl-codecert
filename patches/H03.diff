@@ -1,0 +1,35 @@
+diff --git a/providers/implementations/ciphers/cipher_aes_gcm_siv.c b/providers/implementations/ciphers/cipher_aes_gcm_siv.c
+index 70b56cf..2d7a5fd 100644
+--- a/providers/implementations/ciphers/cipher_aes_gcm_siv.c
++++ b/providers/implementations/ciphers/cipher_aes_gcm_siv.c
+@@ -267,20 +267,6 @@ static int ossl_aes_gcm_siv_set_ctx_params(void *vctx, const OSSL_PARAM params[]
+             return 0;
+         }
+     }
+-
+-    if (p.ivlen != NULL) {
+-        size_t iv_len;
+-
+-        if (!OSSL_PARAM_get_size_t(p.ivlen, &iv_len)) {
+-            ERR_raise(ERR_LIB_PROV, PROV_R_FAILED_TO_GET_PARAMETER);
+-            return 0;
+-        }
+-        /* The nonce length can not be modified */
+-        if (iv_len != sizeof(ctx->nonce)) {
+-            ERR_raise(ERR_LIB_PROV, PROV_R_INVALID_IV_LENGTH);
+-            return 0;
+-        }
+-    }
+     return 1;
+ }
+ 
+diff --git a/providers/implementations/ciphers/cipher_aes_gcm_siv.inc.in b/providers/implementations/ciphers/cipher_aes_gcm_siv.inc.in
+index b1edc27..891d3b9 100644
+--- a/providers/implementations/ciphers/cipher_aes_gcm_siv.inc.in
++++ b/providers/implementations/ciphers/cipher_aes_gcm_siv.inc.in
+@@ -21,5 +21,4 @@ use OpenSSL::paramnames qw(produce_param_decoder);
+                          (['OSSL_CIPHER_PARAM_KEYLEN',      'keylen', 'size_t'],
+                           ['OSSL_CIPHER_PARAM_SPEED',       'speed',  'uint'],
+                           ['OSSL_CIPHER_PARAM_AEAD_TAG',    'tag',    'octet_string'],
+-                          ['OSSL_CIPHER_PARAM_AEAD_IVLEN',  'ivlen',  'size_t'],
+                          )); -}

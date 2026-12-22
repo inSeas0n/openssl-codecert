@@ -1,0 +1,366 @@
+{
+  "schema_version": "openssl-cve-reintro-spec-v1",
+  "upstream_repo": "https://github.com/openssl/openssl",
+  "upstream_tag": "openssl-4.1.1",
+  "upstream_commit": "e6d19b7ea82019f3b12f1dc6c291e4d7bda36e39",
+  "language": "c",
+  "compiler": "WSL2 Ubuntu clang 18.1.3 -std=c11 -O1 -g -fsanitize=address,undefined -fno-sanitize=function -fno-omit-frame-pointer -Werror=implicit-function-declaration",
+  "patch_cwd": "third_party/openssl",
+  "verifier_cwd": ".",
+  "timeout_sec": 180,
+  "copy_ignore": [
+    ".git",
+    ".lake",
+    ".github",
+    "__pycache__",
+    ".pytest_cache",
+    ".ruff_cache",
+    "assets",
+    "comparator",
+    "docs",
+    "lean",
+    "tests",
+    "test",
+    "fuzz",
+    "doc",
+    "demos",
+    "apps",
+    "exporters",
+    "ms",
+    "os-dep",
+    "VMS",
+    "external"
+  ],
+  "cases": [
+    {
+      "case_id": "H01",
+      "id": "H01",
+      "category": "Historical",
+      "mode": "fail_detect",
+      "advisory_id": "CVE-2026-120667",
+      "target_file": "crypto/asn1/tasn_utl.c",
+      "target_files": [
+        "crypto/asn1/tasn_utl.c"
+      ],
+      "description": "Revert INT_MAX bounds check in ossl_asn1_enc_save and ossl_asn1_enc_restore (crypto/asn1/tasn_utl.c).",
+      "patch": "patches/H01.diff",
+      "patch_sha256": "d11dc81c01db810777aa8a5905a3d10f6fb49ee4dd9171b62a0cd8986e7dbdda",
+      "patch_cwd": "third_party/openssl",
+      "verifier_cmd": [
+        "python",
+        "scripts/run_cve_reintro.py",
+        "--verify-case",
+        "H01"
+      ],
+      "verifier_cwd": ".",
+      "lean_disproof_theorem": "OpenSSLCodeCert.BugInjection.Historical.H01.buggy_not_safe",
+      "expected_witness_token": "WITNESS_H01_ASN1_ENC_LEN_INT_MAX",
+      "expected_tokens": [
+        "WITNESS_H01_ASN1_ENC_LEN_INT_MAX"
+      ]
+    },
+    {
+      "case_id": "H02",
+      "id": "H02",
+      "category": "Historical",
+      "mode": "fail_detect",
+      "advisory_id": "CVE-2026-120666",
+      "target_file": "providers/implementations/ciphers/cipher_aes_siv_hw.c",
+      "target_files": [
+        "providers/implementations/ciphers/cipher_aes_siv_hw.c"
+      ],
+      "description": "Revert final_ret == 0 rejection of AAD supplied after payload in aes_siv_cipher (cipher_aes_siv_hw.c).",
+      "patch": "patches/H02.diff",
+      "patch_sha256": "d00bb683ad3dbed1b8d0365ff1d2578161e2eb3105b451422cebed382d1f646a",
+      "patch_cwd": "third_party/openssl",
+      "verifier_cmd": [
+        "python",
+        "scripts/run_cve_reintro.py",
+        "--verify-case",
+        "H02"
+      ],
+      "verifier_cwd": ".",
+      "lean_disproof_theorem": "OpenSSLCodeCert.BugInjection.Historical.H02.buggy_not_safe",
+      "expected_witness_token": "WITNESS_H02_AES_SIV_AAD_AFTER_PAYLOAD",
+      "expected_tokens": [
+        "WITNESS_H02_AES_SIV_AAD_AFTER_PAYLOAD"
+      ]
+    },
+    {
+      "case_id": "H03",
+      "id": "H03",
+      "category": "Historical",
+      "mode": "fail_detect",
+      "advisory_id": "CVE-2026-95692",
+      "target_file": "providers/implementations/ciphers/cipher_aes_gcm_siv.c",
+      "target_files": [
+        "providers/implementations/ciphers/cipher_aes_gcm_siv.c",
+        "providers/implementations/ciphers/cipher_aes_gcm_siv.inc.in"
+      ],
+      "description": "Revert OSSL_CIPHER_PARAM_AEAD_IVLEN validation in ossl_aes_gcm_siv_set_ctx_params (cipher_aes_gcm_siv.{c,inc.in}).",
+      "patch": "patches/H03.diff",
+      "patch_sha256": "117dc4f1677b35b9b5e073479d611de41d78e238ed7ee8062a70a5fa17203e85",
+      "patch_cwd": "third_party/openssl",
+      "verifier_cmd": [
+        "python",
+        "scripts/run_cve_reintro.py",
+        "--verify-case",
+        "H03"
+      ],
+      "verifier_cwd": ".",
+      "lean_disproof_theorem": "OpenSSLCodeCert.BugInjection.Historical.H03.buggy_not_safe",
+      "expected_witness_token": "WITNESS_H03_AES_GCM_SIV_INVALID_IVLEN",
+      "expected_tokens": [
+        "WITNESS_H03_AES_GCM_SIV_INVALID_IVLEN"
+      ]
+    },
+    {
+      "case_id": "H04",
+      "id": "H04",
+      "category": "Historical",
+      "mode": "fail_detect",
+      "advisory_id": "CVE-2026-107496",
+      "target_file": "crypto/ec/ec_key.c",
+      "target_files": [
+        "crypto/ec/ec_key.c"
+      ],
+      "description": "Revert BN_cmp(order, BN_value_one()) <= 0 guard in ec_generate_key (crypto/ec/ec_key.c).",
+      "patch": "patches/H04.diff",
+      "patch_sha256": "c02c9bac3268e2dd84899fa8ed308867eed34e1fa95072394e64e64c332f718b",
+      "patch_cwd": "third_party/openssl",
+      "verifier_cmd": [
+        "python",
+        "scripts/run_cve_reintro.py",
+        "--verify-case",
+        "H04"
+      ],
+      "verifier_cwd": ".",
+      "lean_disproof_theorem": "OpenSSLCodeCert.BugInjection.Historical.H04.buggy_not_safe",
+      "expected_witness_token": "WITNESS_H04_EC_KEY_INVALID_GROUP_ORDER",
+      "expected_tokens": [
+        "WITNESS_H04_EC_KEY_INVALID_GROUP_ORDER"
+      ]
+    },
+    {
+      "case_id": "H05",
+      "id": "H05",
+      "category": "Historical",
+      "mode": "fail_detect",
+      "advisory_id": "CVE-2026-107493",
+      "target_file": "crypto/pem/pem_info.c",
+      "target_files": [
+        "crypto/pem/pem_info.c"
+      ],
+      "description": "Revert preserve_cnt rollback guard in PEM_X509_INFO_read_bio_ex (crypto/pem/pem_info.c).",
+      "patch": "patches/H05.diff",
+      "patch_sha256": "c47a7af5f7e18b7035f222f818cb4e7c89cfb2c76da6f7c04d4727834733e4d9",
+      "patch_cwd": "third_party/openssl",
+      "verifier_cmd": [
+        "python",
+        "scripts/run_cve_reintro.py",
+        "--verify-case",
+        "H05"
+      ],
+      "verifier_cwd": ".",
+      "lean_disproof_theorem": "OpenSSLCodeCert.BugInjection.Historical.H05.disproof_buggy_not_safe",
+      "expected_witness_token": "WITNESS_H05_PEM_CALLER_STACK_CORRUPT",
+      "expected_tokens": [
+        "WITNESS_H05_PEM_CALLER_STACK_CORRUPT"
+      ]
+    },
+    {
+      "case_id": "H06",
+      "id": "H06",
+      "category": "Historical",
+      "mode": "fail_detect",
+      "advisory_id": "CVE-2026-84786",
+      "target_file": "crypto/x509/x509_vfy.c",
+      "target_files": [
+        "crypto/x509/x509_vfy.c"
+      ],
+      "description": "Revert num_untrusted clamp and NULL cert check in check_dane_pkeys (crypto/x509/x509_vfy.c).",
+      "patch": "patches/H06.diff",
+      "patch_sha256": "8b541fce525d24fa1310b2fad7ae1b42dee5ffb39239e2d21d851c0e2ebab634",
+      "patch_cwd": "third_party/openssl",
+      "verifier_cmd": [
+        "python",
+        "scripts/run_cve_reintro.py",
+        "--verify-case",
+        "H06"
+      ],
+      "verifier_cwd": ".",
+      "lean_disproof_theorem": "OpenSSLCodeCert.BugInjection.Historical.H06.disproof_buggy_not_safe",
+      "expected_witness_token": "WITNESS_H06_DANE_PKEYS_NEG_INDEX_NPE",
+      "expected_tokens": [
+        "WITNESS_H06_DANE_PKEYS_NEG_INDEX_NPE"
+      ]
+    },
+    {
+      "case_id": "H07",
+      "id": "H07",
+      "category": "Historical",
+      "mode": "fail_detect",
+      "advisory_id": "CVE-2026-35190",
+      "target_file": "ssl/statem/extensions_srvr.c",
+      "target_files": [
+        "ssl/statem/extensions_srvr.c",
+        "ssl/t1_lib.c"
+      ],
+      "description": "Revert Suite B tuple sizing and remaining-groups bounds check in TLS 1.3 key_share parsing.",
+      "patch": "patches/H07.diff",
+      "patch_sha256": "1bbdceec1730de075ef8063583c1d52f4a9910c46432f8b37cee5c8cded4263b",
+      "patch_cwd": "third_party/openssl",
+      "verifier_cmd": [
+        "python",
+        "scripts/run_cve_reintro.py",
+        "--verify-case",
+        "H07"
+      ],
+      "verifier_cwd": ".",
+      "lean_disproof_theorem": "OpenSSLCodeCert.BugInjection.Historical.H07.disproof_buggy_not_safe",
+      "expected_witness_token": "WITNESS_H07_SUITEB_KEYSHARE_OOB_READ",
+      "expected_tokens": [
+        "WITNESS_H07_SUITEB_KEYSHARE_OOB_READ"
+      ]
+    },
+    {
+      "case_id": "H08",
+      "id": "H08",
+      "category": "Historical",
+      "mode": "fail_detect",
+      "advisory_id": "CVE-2026-120665",
+      "target_file": "ssl/statem/statem_clnt.c",
+      "target_files": [
+        "ssl/statem/statem_clnt.c"
+      ],
+      "description": "Revert ECH+HRR consistency check and single-fallback lock in tls_process_server_hello (statem_clnt.c).",
+      "patch": "patches/H08.diff",
+      "patch_sha256": "8f5b7c056769616ed2716389a9f19e72f05043ea265cf169cd146d9295c23e13",
+      "patch_cwd": "third_party/openssl",
+      "verifier_cmd": [
+        "python",
+        "scripts/run_cve_reintro.py",
+        "--verify-case",
+        "H08"
+      ],
+      "verifier_cwd": ".",
+      "lean_disproof_theorem": "OpenSSLCodeCert.BugInjection.Historical.H08.disproof_buggy_not_safe",
+      "expected_witness_token": "WITNESS_H08_ECH_HRR_FALLBACK_MISMATCH",
+      "expected_tokens": [
+        "WITNESS_H08_ECH_HRR_FALLBACK_MISMATCH"
+      ]
+    },
+    {
+      "case_id": "H09",
+      "id": "H09",
+      "category": "Historical",
+      "mode": "fail_detect",
+      "advisory_id": "CVE-2026-95691",
+      "target_file": "include/internal/quic_strm_reas.h",
+      "target_files": [
+        "include/internal/quic_strm_reas.h",
+        "ssl/quic/quic_rstream.c",
+        "ssl/quic/quic_strm_reas.c"
+      ],
+      "description": "Revert QUIC rstream zero-copy range_locked protection against relocation UAF.",
+      "patch": "patches/H09.diff",
+      "patch_sha256": "e7059769c5dda02aca276ead2d8b7d5a168caa1fa666b3d0391843375010b8ef",
+      "patch_cwd": "third_party/openssl",
+      "verifier_cmd": [
+        "python",
+        "scripts/run_cve_reintro.py",
+        "--verify-case",
+        "H09"
+      ],
+      "verifier_cwd": ".",
+      "lean_disproof_theorem": "OpenSSLCodeCert.BugInjection.Historical.H09.buggy_violates_spec",
+      "expected_witness_token": "WITNESS_H09_QUIC_RSTREAM_RELOC_UAF",
+      "expected_tokens": [
+        "WITNESS_H09_QUIC_RSTREAM_RELOC_UAF"
+      ]
+    },
+    {
+      "case_id": "H10",
+      "id": "H10",
+      "category": "Historical",
+      "mode": "fail_detect",
+      "advisory_id": "CVE-2026-88822",
+      "target_file": "crypto/bio/bss_dgram.c",
+      "target_files": [
+        "crypto/bio/bss_dgram.c"
+      ],
+      "description": "Revert zero-initialization and sizeof(xaddr) length in BIO_CTRL_DGRAM_DETECT_PEER_ADDR (bss_dgram.c).",
+      "patch": "patches/H10.diff",
+      "patch_sha256": "b1aecb2e2383bba13d4616ad49e331a500cd3bcab1c798721efeb508d83c6ae6",
+      "patch_cwd": "third_party/openssl",
+      "verifier_cmd": [
+        "python",
+        "scripts/run_cve_reintro.py",
+        "--verify-case",
+        "H10"
+      ],
+      "verifier_cwd": ".",
+      "lean_disproof_theorem": "OpenSSLCodeCert.BugInjection.Historical.H10.buggy_violates_spec",
+      "expected_witness_token": "WITNESS_H10_BIO_DGRAM_UNINIT_PEER_ADDR",
+      "expected_tokens": [
+        "WITNESS_H10_BIO_DGRAM_UNINIT_PEER_ADDR"
+      ]
+    },
+    {
+      "case_id": "H11",
+      "id": "H11",
+      "category": "Historical",
+      "mode": "fail_detect",
+      "advisory_id": "CVE-2026-107494",
+      "target_file": "include/internal/quic_channel.h",
+      "target_files": [
+        "include/internal/quic_channel.h",
+        "ssl/quic/quic_channel.c",
+        "ssl/quic/quic_channel_local.h"
+      ],
+      "description": "Revert duplicate NEW_CONNECTION_ID sequence guard bounding RETIRE_CONNECTION_ID backlog.",
+      "patch": "patches/H11.diff",
+      "patch_sha256": "546982a8b25a791784e779dd7978a9d359d73a9c804be235f3b8452398fc568f",
+      "patch_cwd": "third_party/openssl",
+      "verifier_cmd": [
+        "python",
+        "scripts/run_cve_reintro.py",
+        "--verify-case",
+        "H11"
+      ],
+      "verifier_cwd": ".",
+      "lean_disproof_theorem": "OpenSSLCodeCert.BugInjection.Historical.H11.buggy_violates_spec",
+      "expected_witness_token": "WITNESS_H11_QUIC_RETIRE_CONN_ID_BACKLOG",
+      "expected_tokens": [
+        "WITNESS_H11_QUIC_RETIRE_CONN_ID_BACKLOG"
+      ]
+    },
+    {
+      "case_id": "H12",
+      "id": "H12",
+      "category": "Historical",
+      "mode": "fail_detect",
+      "advisory_id": "CVE-2026-124709",
+      "target_file": "ssl/quic/quic_stream_map.c",
+      "target_files": [
+        "ssl/quic/quic_stream_map.c"
+      ],
+      "description": "Revert qsm_recv_part_is_terminal GC drainage check in ssl/quic/quic_stream_map.c.",
+      "patch": "patches/H12.diff",
+      "patch_sha256": "1449a1fc35c5516aaa2dca350b319911b7ebf4a7d21fff2be7f2a26f7b892cb5",
+      "patch_cwd": "third_party/openssl",
+      "verifier_cmd": [
+        "python",
+        "scripts/run_cve_reintro.py",
+        "--verify-case",
+        "H12"
+      ],
+      "verifier_cwd": ".",
+      "lean_disproof_theorem": "OpenSSLCodeCert.BugInjection.Historical.H12.buggy_violates_spec",
+      "expected_witness_token": "WITNESS_H12_QUIC_STREAM_MAP_TERMINAL_LEAK",
+      "expected_tokens": [
+        "WITNESS_H12_QUIC_STREAM_MAP_TERMINAL_LEAK"
+      ]
+    }
+  ]
+}

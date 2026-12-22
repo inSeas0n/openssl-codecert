@@ -1,0 +1,239 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/v0.4.schema.json
+version: "v0.4"
+
+project:
+  name: "OpenSSLCodeCert: Pure-Init Lean 4.37.0 & C11 ASan/UBSan Real-Code Formal Verification Suite for openssl/openssl (openssl-4.1.1)"
+  description: >-
+    Pure Init-only Lean 4 (v4.37.0, 0 Mathlib, 0 sorry, 0 native_decide) real-code formal
+    verification and non-vacuity BugInjection disproof suite targeting `openssl/openssl` pinned
+    read-only at release tag `openssl-4.1.1` (commit `e6d19b7ea82019f3b12f1dc6c291e4d7bda36e39`,
+    released 2026-12-01, Apache-2.0). Consumes verbatim vendored `ConstellationCore v1.2.0`
+    (`ByteSec`, `Protocol`, `CertComb`) to formalize twelve already-patched 2026 core C11 advisories
+    (`H01`-`H12`) across Core Cryptography & ASN.1 (`tasn_utl.c`, `cipher_aes_siv_hw.c`,
+    `cipher_aes_gcm_siv.{c,inc.in}`, `ec_key.c`), TLS 1.3 & X.509/PEM/DANE (`pem_info.c`,
+    `x509_vfy.c`, `extensions_srvr.c`, `t1_lib.c`, `statem_clnt.c`), and QUIC Transport & Datagram
+    BIO (`quic_strm_reas.h`, `quic_{rstream,strm_reas}.c`, `bss_dgram.c`, `quic_channel{.h,.c,_local.h}`,
+    `quic_stream_map.c`). Across 51 positive Pure-Init Lean modules under `lean/` (`lake_dir = "lean"`,
+    50 project-owned + 1 verbatim vendored `ConstellationCoreSingle.lean`, 161/161 Lake jobs), proves
+    103 audited project-owned public theorems (82 zero-axiom `[]`, 21 `[propext]`, 0 `Classical.choice`,
+    0 `Quot.sound`) plus 130 vendored canon theorems (233 public theorems total), restates 28 anonymous
+    headline examples with 34 `#guard_msgs` axiom pins (`25 []`, `9 [propext]`) in `lean/Challenge.lean`,
+    refutes 12/12 lowercase failing negative controls (`lean/neg/neg_01..12_*.lean`), verifies 166/166
+    Lean-emitted golden vectors bit-for-bit against live zero-asm `openssl-4.1.1` compiled under WSL2
+    clang 18.1.3 ASan+UBSan (`agreement_rate = 1.0`, `pearson_r = 1.0`, 0 sanitizer errors,
+    `zero_day_embargo_triggered = false`), catches 12/12 historical CVE reversions in isolated
+    `TemporaryDirectory()` runs (`live_repo_unchanged = true`), and enforces an Anti-Goodhart Dual-TCB
+    Tier-1 boundary of 1.2202% (82 / 6,720 project-owned LOC excluding 2,625 LOC vendored canon; 9,345
+    full-repo LOC, full-repo ratio 0.8775%). Independently replayed across 5/5 Lean 4 kernels
+    (`con-leche`, `con-ron`, `lean-kernel-challenge`, `leanchecker-paranoid`, `nanoda_bin`).
+  authors:
+    - "Jordan D. Endres"
+  responsible_maintainers:
+    - "Jordan D. Endres"
+  license: "MIT AND CC0-1.0 AND CC-BY-4.0"
+
+classification:
+  arxiv:
+    - "cs.CR"
+    - "cs.LO"
+    - "cs.PL"
+    - "cs.SE"
+  msc2020:
+    - "68V15"
+    - "68Q60"
+    - "68N15"
+    - "68M25"
+
+sources:
+  - title: "openssl/openssl: TLS/SSL and crypto library (tag openssl-4.1.1, commit e6d19b7ea82019f3b12f1dc6c291e4d7bda36e39)"
+    authors:
+      - "The OpenSSL Project Authors"
+    id: "https://github.com/openssl/openssl/tree/openssl-4.1.1"
+    type: "software"
+    location: "crypto/asn1/tasn_utl.c, providers/implementations/ciphers/cipher_aes_siv_hw.c, providers/implementations/ciphers/cipher_aes_gcm_siv.c, providers/implementations/ciphers/cipher_aes_gcm_siv.inc.in, crypto/ec/ec_key.c, crypto/pem/pem_info.c, crypto/x509/x509_vfy.c, ssl/statem/extensions_srvr.c, ssl/t1_lib.c, ssl/statem/statem_clnt.c, include/internal/quic_strm_reas.h, ssl/quic/quic_rstream.c, ssl/quic/quic_strm_reas.c, crypto/bio/bss_dgram.c, include/internal/quic_channel.h, ssl/quic/quic_channel.c, ssl/quic/quic_channel_local.h, ssl/quic/quic_stream_map.c"
+    relationship: "formalizes"
+    license: "Apache-2.0"
+    author_endorsement: "none"
+    note: "Read-only pinned upstream release tag openssl-4.1.1 (18 LF-canonical SHA-256-locked files in artifacts/upstream_pin.json). All 12 invariants H01-H12 achieve 166/166 live clang 18.1.3 ASan+UBSan parity with CLEAR_PUBLIC_PATCHED_UPSTREAM and auto_embargo_latched = false."
+  - title: "ConstellationCore v1.2.0: Shared Pure-Init Lean 4 Verification Canon (ByteSec, Protocol, CertComb)"
+    authors:
+      - "Jordan D. Endres"
+    id: "https://doi.org/10.5281/zenodo.25484247"
+    type: "software"
+    location: "dist/ConstellationCoreSingle.lean (vendored verbatim at lean/Vendor/ConstellationCoreSingle.lean)"
+    relationship: "builds-on"
+    license: "MIT"
+    author_endorsement: "none"
+    note: "Verbatim unmodified shared canon (146,088 B, 3,143 raw lines / 2,625 stripped code LOC, 130 public canon theorems, commit 4da048e4b9aade30df9ade5b5c3bcfc59030b6bd, SHA-256 73ce6f76c2aa3388f3e88e86c69326afa222774b70e73c58a69a6f279854d42d), excluded from the project-owned Tier-1 TCB denominator."
+
+related_formalizations:
+  - id: "https://doi.org/10.5281/zenodo.25484247"
+    relationship: "builds-on"
+    note: >-
+      Consumes ConstellationCore v1.2.0 ByteSec, Protocol, and CertComb pillars across all three
+      disjoint OpenSSL verification slots.
+  - id: "https://doi.org/10.5281/zenodo.25482274"
+    relationship: "other"
+    note: >-
+      Companion C11 ASan+UBSan real-code formal verification campaign (ValkeyCodeCert) in the
+      @inSeas0n Research Constellation.
+  - id: "https://github.com/google-deepmind/code-verification"
+    relationship: "other"
+    note: >-
+      Methodological reference for the BugInjection non-vacuity and comparator verification
+      pattern. Independent personal research; not affiliated with Google LLC or Google DeepMind.
+  - id: "https://github.com/pmhayden/passive-quantum-memory"
+    relationship: "other"
+    note: >-
+      Structural alignment with the Palomar minimal-import Challenge.lean, formalization.yaml (v0.4),
+      and comparator.json convention (arXiv:2611.21749).
+
+automation:
+  methods:
+    - method: "agent"
+      models:
+        - "Gemini Helium (XHigh)"
+        - "Gemini 4 Neon (XHigh)"
+      framework: "Antigravity"
+      tool_setup: >-
+        Pure-Init Lean 4.37.0 Lake build (`lake_dir = "lean"`), `#guard_msgs` exact axiom pinning,
+        12/12 lowercase failing negative controls (`lean/neg/neg_*.lean`), executable Lean-to-C11
+        golden-vector parity (166 vectors under WSL2 clang 18.1.3 zero-asm ASan+UBSan), 12/12
+        `BugInjection/` machine-checked disproofs, isolated TempDir C11 CVE-reintroduction runner
+        (`harness/`, `patches/`, `scripts/run_cve_reintro.py`, `scripts/trust_audit.py`), and
+        `agy-verify` 5-kernel paranoid replay
+      cost:
+        hardware: "CPU-only Lean 4.37.0 + WSL2 clang 18.1.3 C11 ASan/UBSan verification (0 B GPU)"
+  notes: >-
+    Research direction, specification architecture, and verification gates were directed and
+    reviewed by Jordan D. Endres (ORCID 0009-0007-1081-324X) with AI assistance from Gemini
+    Helium (XHigh) for Stage 1–2 seam/peer implementation and Gemini 4 Neon (XHigh) for Stage 3
+    centralized verification; all Lean 4.37.0 proofs, BugInjection disproofs, negative controls,
+    C11 ASan+UBSan parity checks, isolated CVE-reintroduction runs, and 5-kernel replays
+    (`con-leche`, `con-ron`, `lean-kernel-challenge`, `leanchecker-paranoid`, `nanoda_bin`) were
+    independently machine-checked. Independent personal research by Jordan D. Endres; not
+    affiliated with, endorsed by, or sponsored by the OpenSSL Software Foundation, Google LLC,
+    Google DeepMind, Alphabet Inc., or Springer Nature / Nature Portfolio.
+
+status:
+  scope: >-
+    Covers 51 positive Pure-Init Lean 4.37.0 modules under `lean/` (`lake_dir = "lean"`: 50
+    project-owned modules + 1 verbatim vendored `ConstellationCoreSingle.lean`; 161/161 Lake jobs,
+    0 `sorry`, 0 Mathlib), 12 lowercase failing negative controls (`lean/neg/neg_01..12_*.lean`),
+    12 surgical historical CVE-reintroduction unified C11 diffs (`patches/H01..H12.diff`), and
+    three clang 18.1.3 ASan+UBSan C11 slot harnesses (`harness/c11_slot{1_crypto,2_tls_x509,3_quic_bio}.c`).
+    `lean/VerifyAxioms.lean` audits all 103 project-owned public theorems (82 zero-axiom `[]`,
+    21 `[propext]`, 0 `Classical.choice`, 0 `Quot.sound`; plus 130 vendored canon = 233 public
+    theorems total). `lean/Challenge.lean` restates 28 anonymous headline examples and axiom-pins
+    34 headline theorems (25 zero-axiom `[]`, 9 `[propext]`, 0 `Classical.choice`, 0 `Quot.sound`,
+    0 `sorryAx`, 0 `native_decide`).
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+    - "propext"
+  lean_toolchain: "leanprover/lean4:v4.37.0"
+  challenge_file: "lean/Challenge.lean"
+  verification_command: "python scripts/verify_all.py --strict"
+  main_results:
+    - declaration: "OpenSSLCodeCert.Proofs.Slot1Crypto.slot1_all_safe"
+      file: "lean/OpenSSLCodeCert/Proofs/Slot1Crypto.lean"
+      sorry_count: 0
+    - declaration: "OpenSSLCodeCert.Proofs.Compositional.slot2_all_safe"
+      file: "lean/OpenSSLCodeCert/Proofs/Compositional.lean"
+      sorry_count: 0
+    - declaration: "OpenSSLCodeCert.Proofs.Compositional.slot3_all_safe"
+      file: "lean/OpenSSLCodeCert/Proofs/Compositional.lean"
+      sorry_count: 0
+    - declaration: "OpenSSLCodeCert.Proofs.Compositional.allTwelveOpenSSLInvariants_sound"
+      file: "lean/OpenSSLCodeCert/Proofs/Compositional.lean"
+      sorry_count: 0
+    - declaration: "OpenSSLCodeCert.BugInjection.allTwelveHistoricalBugsDisproved"
+      file: "lean/OpenSSLCodeCert/BugInjection/All.lean"
+      sorry_count: 0
+    - declaration: "OpenSSLCodeCert.Proofs.Slot2TlsX509.pemRollback_preserves_caller"
+      file: "lean/OpenSSLCodeCert/Proofs/Slot2TlsX509.lean"
+      sorry_count: 0
+    - declaration: "OpenSSLCodeCert.Proofs.Slot2TlsX509.danePrunedChainLen_le"
+      file: "lean/OpenSSLCodeCert/Proofs/Slot2TlsX509.lean"
+      sorry_count: 0
+    - declaration: "OpenSSLCodeCert.Proofs.Slot2TlsX509.suiteBGroupTuples_exact"
+      file: "lean/OpenSSLCodeCert/Proofs/Slot2TlsX509.lean"
+      sorry_count: 0
+    - declaration: "OpenSSLCodeCert.Proofs.Slot3QuicBio.sframeTrimOverlap_disjoint"
+      file: "lean/OpenSSLCodeCert/Proofs/Slot3QuicBio.lean"
+      sorry_count: 0
+    - declaration: "OpenSSLCodeCert.Proofs.Compositional.twelveCveBoundaryChecks_all_pass"
+      file: "lean/OpenSSLCodeCert/Proofs/Compositional.lean"
+      sorry_count: 0
+    - declaration: "OpenSSLCodeCert.Proofs.Slot1Crypto.asn1EncLen_safe"
+      file: "lean/OpenSSLCodeCert/Proofs/Slot1Crypto.lean"
+      sorry_count: 0
+    - declaration: "OpenSSLCodeCert.Proofs.Slot1Crypto.aesSivAadOrder_safe"
+      file: "lean/OpenSSLCodeCert/Proofs/Slot1Crypto.lean"
+      sorry_count: 0
+    - declaration: "OpenSSLCodeCert.Proofs.Slot1Crypto.aesGcmSivIvLen_safe"
+      file: "lean/OpenSSLCodeCert/Proofs/Slot1Crypto.lean"
+      sorry_count: 0
+    - declaration: "OpenSSLCodeCert.Proofs.Slot1Crypto.ecKeyGroupOrder_safe"
+      file: "lean/OpenSSLCodeCert/Proofs/Slot1Crypto.lean"
+      sorry_count: 0
+    - declaration: "OpenSSLCodeCert.Proofs.Slot2TlsX509.pemStackFinalCnt_safe"
+      file: "lean/OpenSSLCodeCert/Proofs/Slot2TlsX509.lean"
+      sorry_count: 0
+    - declaration: "OpenSSLCodeCert.Proofs.Slot2TlsX509.danePkeysCheck_safe"
+      file: "lean/OpenSSLCodeCert/Proofs/Slot2TlsX509.lean"
+      sorry_count: 0
+    - declaration: "OpenSSLCodeCert.Proofs.Slot2TlsX509.suiteBKeyShareWalk_safe"
+      file: "lean/OpenSSLCodeCert/Proofs/Slot2TlsX509.lean"
+      sorry_count: 0
+    - declaration: "OpenSSLCodeCert.Proofs.Slot2TlsX509.echHrrDecision_safe"
+      file: "lean/OpenSSLCodeCert/Proofs/Slot2TlsX509.lean"
+      sorry_count: 0
+    - declaration: "OpenSSLCodeCert.Proofs.Slot3QuicBio.quicRstreamLock_safe"
+      file: "lean/OpenSSLCodeCert/Proofs/Slot3QuicBio.lean"
+      sorry_count: 0
+    - declaration: "OpenSSLCodeCert.Proofs.Slot3QuicBio.dgramDetectPeerAddr_safe"
+      file: "lean/OpenSSLCodeCert/Proofs/Slot3QuicBio.lean"
+      sorry_count: 0
+    - declaration: "OpenSSLCodeCert.Proofs.Slot3QuicBio.quicRetireConnId_safe"
+      file: "lean/OpenSSLCodeCert/Proofs/Slot3QuicBio.lean"
+      sorry_count: 0
+    - declaration: "OpenSSLCodeCert.Proofs.Slot3QuicBio.quicStreamGcTerminal_safe"
+      file: "lean/OpenSSLCodeCert/Proofs/Slot3QuicBio.lean"
+      sorry_count: 0
+    - declaration: "OpenSSLCodeCert.BugInjection.Historical.H01.buggy_not_safe"
+      file: "lean/OpenSSLCodeCert/BugInjection/Historical/H01/Disproof.lean"
+      sorry_count: 0
+    - declaration: "OpenSSLCodeCert.BugInjection.Historical.H02.buggy_not_safe"
+      file: "lean/OpenSSLCodeCert/BugInjection/Historical/H02/Disproof.lean"
+      sorry_count: 0
+    - declaration: "OpenSSLCodeCert.BugInjection.Historical.H03.buggy_not_safe"
+      file: "lean/OpenSSLCodeCert/BugInjection/Historical/H03/Disproof.lean"
+      sorry_count: 0
+    - declaration: "OpenSSLCodeCert.BugInjection.Historical.H04.buggy_not_safe"
+      file: "lean/OpenSSLCodeCert/BugInjection/Historical/H04/Disproof.lean"
+      sorry_count: 0
+    - declaration: "OpenSSLCodeCert.BugInjection.Historical.H05.disproof_buggy_not_safe"
+      file: "lean/OpenSSLCodeCert/BugInjection/Historical/H05/Disproof.lean"
+      sorry_count: 0
+    - declaration: "OpenSSLCodeCert.BugInjection.Historical.H06.disproof_buggy_not_safe"
+      file: "lean/OpenSSLCodeCert/BugInjection/Historical/H06/Disproof.lean"
+      sorry_count: 0
+    - declaration: "OpenSSLCodeCert.BugInjection.Historical.H07.disproof_buggy_not_safe"
+      file: "lean/OpenSSLCodeCert/BugInjection/Historical/H07/Disproof.lean"
+      sorry_count: 0
+    - declaration: "OpenSSLCodeCert.BugInjection.Historical.H08.disproof_buggy_not_safe"
+      file: "lean/OpenSSLCodeCert/BugInjection/Historical/H08/Disproof.lean"
+      sorry_count: 0
+    - declaration: "OpenSSLCodeCert.BugInjection.Historical.H09.buggy_violates_spec"
+      file: "lean/OpenSSLCodeCert/BugInjection/Historical/H09/Disproof.lean"
+      sorry_count: 0
+    - declaration: "OpenSSLCodeCert.BugInjection.Historical.H10.buggy_violates_spec"
+      file: "lean/OpenSSLCodeCert/BugInjection/Historical/H10/Disproof.lean"
+      sorry_count: 0
+    - declaration: "OpenSSLCodeCert.BugInjection.Historical.H11.buggy_violates_spec"
+      file: "lean/OpenSSLCodeCert/BugInjection/Historical/H11/Disproof.lean"
+      sorry_count: 0
+    - declaration: "OpenSSLCodeCert.BugInjection.Historical.H12.buggy_violates_spec"
+      file: "lean/OpenSSLCodeCert/BugInjection/Historical/H12/Disproof.lean"
+      sorry_count: 0

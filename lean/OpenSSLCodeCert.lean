@@ -11,4 +11,5 @@ import OpenSSLCodeCert.Spec.Slot3QuicBio
 import OpenSSLCodeCert.Proofs.Slot1Crypto
 import OpenSSLCodeCert.Proofs.Slot2TlsX509
 import OpenSSLCodeCert.Proofs.Slot3QuicBio
+import OpenSSLCodeCert.Proofs.Compositional
 import OpenSSLCodeCert.BugInjection.All
