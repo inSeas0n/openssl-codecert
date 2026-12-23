@@ -3,6 +3,14 @@ message: "If you use OpenSSLCodeCert or its BugInjection disproof and C11 ASan+U
 title: "OpenSSLCodeCert: Pure-Init Lean 4.37.0 & C11 ASan/UBSan Real-Code Formal Verification Suite for openssl/openssl (openssl-4.1.1)"
 version: "1.0.0"
 date-released: "2026-12-22"
+doi: "10.5281/zenodo.25552947"
+identifiers:
+  - type: doi
+    value: "10.5281/zenodo.25552947"
+    description: "Zenodo archival DOI for v1.0.0"
+  - type: doi
+    value: "10.5281/zenodo.25552946"
+    description: "Zenodo concept DOI representing all versions (latest release)"
 license:
   - "MIT"
   - "CC0-1.0"
